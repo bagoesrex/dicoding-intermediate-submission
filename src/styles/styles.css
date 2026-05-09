@@ -103,41 +103,135 @@ header {
   letter-spacing: -0.02em;
 }
 
+.drawer-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 200;
+  transition: opacity 300ms ease;
+  opacity: 0;
+}
+
+.drawer-overlay.visible {
+  display: block;
+  opacity: 1;
+}
+
 .navigation-drawer {
   min-height: 100vh;
-  width: 280px;
-  padding: 24px 16px;
+  width: 300px;
   background: var(--bg-card);
   position: fixed;
   inset-block-start: 0;
-  inset-inline-start: 0;
+  inset-inline-end: 0;
   box-shadow: var(--shadow-lg);
-  transform: translateX(-100%);
+  transform: translateX(100%);
   transition: transform 350ms cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 9999;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
 }
 
 .navigation-drawer.open {
   transform: translateX(0);
 }
 
-.drawer-button {
-  padding: 8px;
-  border: 0;
-  border-radius: var(--radius-sm);
-  display: inline-flex;
+.desktop-nav {
+  display: none;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.drawer-brand-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+}
+
+.drawer-close-btn {
+  display: flex;
   align-items: center;
   justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
   background: transparent;
-  font-weight: bold;
-  font-size: 24px;
-  color: var(--text);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  padding: 0;
+}
+
+.drawer-close-btn:hover {
+  background: #fee2e2;
+  color: var(--error);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-notif-btn {
+  display: none;
+}
+
+.drawer-button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: transparent;
   cursor: pointer;
   transition: background var(--transition);
+  padding: 0;
+  position: relative;
 }
 
 .drawer-button:hover {
   background: var(--primary-light);
+}
+
+.hamburger-line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease, width 300ms ease;
+  transform-origin: center;
+}
+
+.drawer-button[aria-expanded="true"] .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.drawer-button[aria-expanded="true"] .hamburger-line:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+
+.drawer-button[aria-expanded="true"] .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .nav-list {
@@ -487,6 +581,7 @@ header {
   max-height: 600px;
   overflow-y: auto;
   padding-right: 4px;
+  padding-top: 4px;
 }
 
 .stories-list::-webkit-scrollbar {
@@ -770,26 +865,27 @@ input[type="file"]:hover {
 
 @media screen and (min-width: 1024px) {
   .navigation-drawer {
-    min-height: auto;
-    width: auto;
-    padding: 0;
-    background: transparent;
-    position: static;
-    box-shadow: none;
-    transform: translateX(0);
+    display: none;
   }
 
-  .nav-list {
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .desktop-nav .nav-list {
     flex-direction: row;
     align-items: center;
+    padding: 0;
   }
 
-  .nav-list li a,
-  .nav-logout-btn {
+  .desktop-nav .nav-list li a,
+  .desktop-nav .nav-logout-btn {
     display: inline-flex;
   }
 
-  .drawer-button {
+  .header-actions {
     display: none;
   }
 
@@ -810,7 +906,6 @@ input[type="file"]:hover {
   }
 }
 
-/* ─── Visually Hidden (Accessibility) ──────────────────────────────────────── */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -823,7 +918,6 @@ input[type="file"]:hover {
   border: 0;
 }
 
-/* ─── Notification Toggle Button ────────────────────────────────────────────── */
 .nav-notif-btn {
   display: inline-flex;
   align-items: center;
@@ -857,12 +951,12 @@ input[type="file"]:hover {
   80% { transform: rotate(10deg); }
 }
 
-/* ─── Save / Bookmark Button ────────────────────────────────────────────────── */
 .story-card-end {
   display: flex;
   align-items: flex-start;
   padding: 8px;
   flex-shrink: 0;
+  margin-left: auto;
 }
 
 .save-btn {
@@ -896,7 +990,6 @@ input[type="file"]:hover {
   100% { transform: scale(1); }
 }
 
-/* ─── Saved Stories Page ────────────────────────────────────────────────────── */
 .saved-section {
   padding-block: 32px;
 }
@@ -1070,7 +1163,6 @@ input[type="file"]:hover {
   color: #fff;
 }
 
-/* ─── Pending / Offline Sync Section ────────────────────────────────────────── */
 .pending-section {
   margin-top: 40px;
   padding: 24px;
@@ -1124,7 +1216,6 @@ input[type="file"]:hover {
   margin-top: 2px;
 }
 
-/* ─── Empty State (updated) ──────────────────────────────────────────────────── */
 .empty-icon {
   font-size: 3rem;
   margin-bottom: 12px;
@@ -1136,7 +1227,6 @@ input[type="file"]:hover {
   margin-bottom: 8px;
 }
 
-/* ─── Story Detail Page ──────────────────────────────────────────────────────── */
 .detail-section {
   padding-block: 24px;
 }
