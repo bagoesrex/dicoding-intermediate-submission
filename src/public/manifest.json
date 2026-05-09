@@ -25,11 +25,18 @@
   ],
   "screenshots": [
     {
-      "src": "/icons/screenshot-1.png",
-      "sizes": "540x720",
+      "src": "/icons/screenshot-mobile.png",
+      "sizes": "750x844",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Halaman Beranda Story App"
+      "label": "Halaman Beranda Story App (Mobile)"
+    },
+    {
+      "src": "/icons/screenshot-desktop.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Halaman Beranda Story App (Desktop)"
     }
   ],
   "shortcuts": [
