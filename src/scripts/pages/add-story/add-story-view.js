@@ -35,8 +35,8 @@ export default class AddStoryView {
           </div>
 
           <div class="form-group">
-            <label>Lokasi (klik pada peta)</label>
-            <div id="add-story-map" class="add-story-map" role="application" aria-label="Peta pemilih lokasi"></div>
+            <label id="map-label" for="add-story-map">Lokasi (klik pada peta)</label>
+            <div id="add-story-map" class="add-story-map" role="application" aria-labelledby="map-label" tabindex="0"></div>
             <p id="location-info" class="location-info">Belum ada lokasi dipilih</p>
             <span id="location-error" class="form-error" role="alert"></span>
           </div>
