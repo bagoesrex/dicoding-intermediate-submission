@@ -28,6 +28,7 @@ export default class AddStoryView {
               <div class="camera-controls">
                 <button type="button" id="btn-capture" class="btn btn-primary btn-sm">Ambil Foto</button>
                 <button type="button" id="btn-retake" class="btn btn-secondary btn-sm" style="display:none;">Ulangi</button>
+                <button type="button" id="btn-close-camera" class="btn btn-danger btn-sm">✕ Tutup Kamera</button>
               </div>
               <div id="photo-preview-camera" class="photo-preview"></div>
             </div>
@@ -61,6 +62,7 @@ export default class AddStoryView {
   get btnCamera() { return document.getElementById('btn-camera'); }
   get btnCapture() { return document.getElementById('btn-capture'); }
   get btnRetake() { return document.getElementById('btn-retake'); }
+  get btnCloseCamera() { return document.getElementById('btn-close-camera'); }
   get uploadSection() { return document.getElementById('upload-section'); }
   get cameraSection() { return document.getElementById('camera-section'); }
   get locationInfo() { return document.getElementById('location-info'); }
@@ -85,6 +87,10 @@ export default class AddStoryView {
 
   bindRetakeClick(handler) {
     this.btnRetake.addEventListener('click', handler);
+  }
+
+  bindCloseCameraClick(handler) {
+    this.btnCloseCamera.addEventListener('click', handler);
   }
 
   bindSubmit(handler) {

@@ -76,6 +76,10 @@ export default class AddStoryPresenter {
 
     this.#view.bindCaptureClick(() => this.#capturePhoto());
     this.#view.bindRetakeClick(() => this.#retakePhoto());
+    this.#view.bindCloseCameraClick(() => {
+      this.#stopCamera();
+      this.#view.showUploadMode();
+    });
   }
 
   async #startCamera() {
