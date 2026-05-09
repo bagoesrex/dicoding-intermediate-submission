@@ -117,30 +117,37 @@ async function cacheFirstStatic(request) {
 }
 
 self.addEventListener('push', (event) => {
-  let payload = {
-    title: 'Story Baru! 🗺️',
-    body: 'Ada cerita baru yang menunggu Anda.',
-    icon: '/favicon.png',
-    badge: '/favicon.png',
-  };
+  let title = 'Story Baru! 🗺️';
+  let body  = 'Ada cerita baru yang menunggu Anda.';
+  let icon  = '/icons/icon-192x192.png';
+  let image = null;
+  let storyId = null;
+  let url   = null;
 
   if (event.data) {
     try {
       const data = event.data.json();
-      payload = { ...payload, ...data };
+      console.log('[SW] Push data received:', data);
+
+      title   = data.title   || data.name        || title;
+      body    = data.body    || data.description  || data.message || body;
+      icon    = data.icon    || data.photoUrl     || icon;
+      image   = data.image   || data.photoUrl     || null;
+      storyId = data.storyId || data.id           || null;
+      url     = data.url     || null;
     } catch {
-      payload.body = event.data.text();
+      body = event.data.text();
+      console.log('[SW] Push plain text received:', body);
     }
   }
-
-  const storyId = payload.id || payload.storyId || null;
-
+  
   const options = {
-    body: payload.body || payload.description || 'Ada cerita baru!',
-    icon: payload.icon || '/favicon.png',
-    badge: '/favicon.png',
+    body,
+    icon,
+    badge: '/icons/icon-192x192.png',
+    ...(image && { image }),
     vibrate: [200, 100, 200, 100, 200],
-    data: { storyId },
+    data: { storyId, url },
     tag: `story-${storyId || Date.now()}`,
     renotify: true,
     actions: storyId
@@ -151,7 +158,8 @@ self.addEventListener('push', (event) => {
       : [{ action: 'open', title: '📖 Buka App' }],
   };
 
-  event.waitUntil(self.registration.showNotification(payload.title, options));
+  console.log('[SW] Showing notification:', { title, options });
+  event.waitUntil(self.registration.showNotification(title, options));
 });
 
 self.addEventListener('notificationclick', (event) => {
@@ -159,10 +167,9 @@ self.addEventListener('notificationclick', (event) => {
 
   if (event.action === 'close') return;
 
-  const { storyId } = event.notification.data || {};
-  const targetUrl = storyId
-    ? `${self.location.origin}/#/story/${storyId}`
-    : `${self.location.origin}/`;
+  const { storyId, url } = event.notification.data || {};
+  const targetUrl = url
+    || (storyId ? `${self.location.origin}/#/story/${storyId}` : `${self.location.origin}/`);
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
