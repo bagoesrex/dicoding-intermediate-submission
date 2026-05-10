@@ -11,13 +11,13 @@ export default class SavedView {
 
         <div class="saved-toolbar">
           <div class="search-box">
+            <label for="saved-search" class="visually-hidden">Cari cerita tersimpan</label>
             <span class="search-icon" aria-hidden="true">🔍</span>
             <input
               type="search"
               id="saved-search"
               class="search-input"
               placeholder="Cari cerita tersimpan..."
-              aria-label="Cari cerita tersimpan"
               autocomplete="off"
             />
           </div>
